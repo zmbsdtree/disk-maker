@@ -1,0 +1,60 @@
+digraph disk {
+	ratio = compress;
+	node[fontsize=20,fontname="IPAUIGothic"];
+	edge[fontsize=20,fontname="IPAUIGothic"];
+
+	1970 -> 1971[arrowhead="none" weight=6];
+	1971 -> 1976[arrowhead="none" weight=6];
+	1976 -> 1979[arrowhead="none" weight=6];
+	1979 -> 1980[arrowhead="none" weight=6];
+	1980 -> 1986[arrowhead="none" weight=6];
+	1986 -> 1996[arrowhead="none" weight=6];
+	1996 -> 2000[arrowhead="none" weight=6];
+	2000 -> 2001[arrowhead="none" weight=6];
+	2001 -> 2003[arrowhead="none" weight=6];
+	2003 -> 2005[arrowhead="none" weight=6];
+	2005 -> 2011[arrowhead="none" weight=6];
+
+	veritas1 -> veritas2 [weight=10];
+	veritas2 -> veritas3 [weight=10];
+	seagate1 -> コナー [label="独立"];
+	コナー -> seagate2 [label="合併"];
+	seagate1 -> seagate2 [weight=2];
+	seagate2 -> veritas2[label="合併"];
+	veritas2 -> seagate3 [label="合併解消"];
+	seagate3 -> seagate4[weight=2] ;
+	maxtor2 -> seagate4 [label="合併"];
+	IBM -> HGST [label="売却"];
+	maxtor1 -> maxtor2;
+	Quantum -> maxtor2 [label="売却"];
+	HGST -> western3 [label="買収"];
+	seagate1 [label="シーゲート"];
+	seagate2 [label="シーゲート"];
+	seagate2 [label="シーゲート"];
+	seagate3 [label="シーゲート"];
+	seagate4 [label="シーゲート"];
+	maxtor1 [label="MAXTOR"];
+	maxtor2 [label="MAXTOR"];
+	veritas1 [label="ベリタス"];
+	veritas2 [label="ベリタス"];
+	veritas3 [label="ベリタス"];
+	western1 [label="ゼネラルデジタル"]
+	western2 [label="ウエスタンデジタル"]
+	western3 [label="ウエスタンデジタル"]
+	western1 -> western2
+	western2 -> western3
+	{rank=same; 1970 IBM western1;}
+	{rank=same; 1971 western2;}
+	{rank=same; 1976 "seagate1" ;}
+	{rank=same; 1979 "maxtor1" ;}
+	{rank=same; 1980 "Quantum" ;}
+	{rank=same; 1986 "コナー" ;}
+	{rank=same; 1996 veritas1 seagate2 ;}
+	{rank=same; 2000 veritas2 ;}
+	{rank=same; veritas3 seagate3;}
+	seagate3 -> maxtor2 [arrowsize="0" color="white"]
+	{rank=same; 2001 "maxtor2" ;}
+	{rank=same; 2003 "HGST" ;}
+	{rank=same; 2005 "seagate4" ;}
+	{rank=same; 2011 western3 ;}
+}
